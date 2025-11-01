@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 4</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .controls { margin: 20px 0; padding: 15px; background: #f5f5f5; }
+        select, input, button { padding: 8px; margin: 5px; }
+        button { background: #007cba; color: white; border: none; cursor: pointer; }
+        .item { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        .item img { max-width: 100%; height: 200px; object-fit: cover; }
+        .error { color: red; background: #ffe6e6; padding: 10px; }
+        .pagination { margin: 20px 0; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Лабораторная работа 4 - API</h1>
+    
+    <div class="controls">
+        <select id="endpoint">
+            <option value="news">Новости</option>
+            <option value="articles">Статьи</option>
+            <option value="banners">Баннеры</option>
+        </select>
+        
+        <input type="number" id="page" value="1" min="1" placeholder="Страница">
+        <input type="number" id="per_page" value="5" min="1" max="50" placeholder="На странице">
+        
+        <button onclick="loadData()">Загрузить</button>
+    </div>
+
+    <div id="error" class="error" style="display: none;"></div>
+    <div id="result"></div>
+    <div id="pagination" class="pagination"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
